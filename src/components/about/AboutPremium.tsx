@@ -100,7 +100,7 @@ export default function AboutPremium() {
               <div className="img-zoom relative aspect-[3/4] overflow-hidden rounded-3xl">
                 <Image
                   src="/images/shop/bread.webp"
-                  alt="Pain artisanal"
+                  alt="Pain artisanal fait maison — La Madeleine Agadir"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 45vw, 260px"
@@ -110,7 +110,7 @@ export default function AboutPremium() {
                 <div className="img-zoom relative aspect-square overflow-hidden rounded-3xl">
                   <Image
                     src="/images/shop/croissant.webp"
-                    alt="Croissant"
+                    alt="Croissant au beurre artisanal — La Madeleine Agadir"
                     fill
                     className="object-cover"
                     sizes="260px"

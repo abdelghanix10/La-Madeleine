@@ -46,7 +46,7 @@ export default function FinalCTA() {
           <ScrollReveal delay={0.18}>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="/cafes"
+                href="/contact"
                 className="group inline-flex items-center gap-3 rounded-full bg-primary text-dark pl-7 pr-2.5 py-2.5 text-xs font-sans font-semibold tracking-[0.18em] uppercase hover:brightness-105 transition-all active:scale-[0.97]"
               >
                 {t("finalCtaFindCafe")}
@@ -143,7 +143,7 @@ export default function FinalCTA() {
           {t("finalCtaOrder")}
         </Link>
         <Link
-          href="/cafes"
+          href="/contact"
           className="flex-1 text-center rounded-full border border-cream/30 text-cream py-3.5 text-xs font-sans font-bold tracking-[0.18em] uppercase active:scale-[0.98] transition-transform"
         >
           {t("finalCtaFindCafe")}

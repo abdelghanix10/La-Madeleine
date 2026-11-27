@@ -39,7 +39,7 @@ export default function Locations() {
                 </p>
               </div>
               <div className="mt-9 flex flex-wrap gap-4">
-                <Link href="/cafes" className="btn-gold">
+                <Link href="/contact" className="btn-gold">
                   {t("homeLocationsViewCafes")} <ArrowRight size={15} />
                 </Link>
                 <a

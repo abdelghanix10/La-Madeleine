@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { NavbarVisibilityProvider } from "@/providers/NavbarVisibilityProvider";
 import TransitionProvider from "@/providers/TransitionProvider";
+import { GEO, getGlobalJsonLd } from "@/lib/seo";
 
 const sfProAR = localFont({
   src: "../../public/fonts/SFProAR_semibold.ttf",
@@ -49,9 +50,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://lamadeleine.ma",
   ),
-  alternates: {
-    canonical: "https://lamadeleine.ma",
-  },
+  applicationName: "La Madeleine Agadir",
+  category: "Food & Beverage",
+  creator: "La Madeleine Agadir",
+  publisher: "La Madeleine Agadir",
   title: {
     default: "La Madeleine Agadir — Pâtisserie, Boulangerie & Café depuis 2018",
     template: "%s | La Madeleine Agadir",
@@ -67,11 +69,16 @@ export const metadata: Metadata = {
     "croissant Agadir",
     "salon de thé Agadir",
     "Tilila",
+    "boulangerie Tilila Agadir",
+    "petit déjeuner Agadir",
+    "pâtisserie franco-marocaine Agadir",
+    "café Souss-Massa",
   ],
   authors: [{ name: "La Madeleine Agadir" }],
   openGraph: {
     type: "website",
     locale: "fr_MA",
+    alternateLocale: ["en_US", "ar_MA"],
     url: "https://lamadeleine.ma",
     siteName: "La Madeleine Agadir",
     title: "La Madeleine Agadir — Le goût du fait maison",
@@ -104,6 +111,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  other: {
+    "geo.region": GEO.regionCode,
+    "geo.placename": GEO.placename,
+    "geo.position": `${GEO.latitude};${GEO.longitude}`,
+    ICBM: `${GEO.latitude}, ${GEO.longitude}`,
+  },
 };
 
 export default function RootLayout({
@@ -119,6 +132,12 @@ export default function RootLayout({
     >
       <head />
       <body className="min-h-screen bg-background text-text font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getGlobalJsonLd()),
+          }}
+        />
         <Script
           id="lang-init"
           strategy="beforeInteractive"

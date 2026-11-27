@@ -150,7 +150,7 @@ export function PageHero({
               {image && (
                 <Image
                   src={image}
-                  alt="Notre menu"
+                  alt="Carte et pâtisseries artisanales La Madeleine Agadir"
                   fill
                   priority
                   className="object-cover"
@@ -241,7 +241,7 @@ export function PageHero({
               <div className="img-zoom relative aspect-[4/5] overflow-hidden rounded-[32px] shadow-2xl">
                 <Image
                   src={image}
-                  alt="La Boutique"
+                  alt="Boutique de pâtisserie et boulangerie La Madeleine Agadir"
                   fill
                   priority
                   className="object-cover"
@@ -269,7 +269,7 @@ export function PageHero({
         {image && (
           <Image
             src={image}
-            alt="Notre histoire"
+            alt="Atelier de boulangerie et pâtisserie La Madeleine Agadir"
             fill
             priority
             className="object-cover opacity-70"
@@ -348,7 +348,7 @@ export function PageHero({
             <div className="img-zoom relative aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-[32px]">
               <Image
                 src={image}
-                alt="Contact"
+                alt="Café et salon de thé La Madeleine à Tilila, Agadir"
                 fill
                 priority
                 className="object-cover"

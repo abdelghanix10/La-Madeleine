@@ -13,12 +13,17 @@ import InstagramGallery from "@/components/home/InstagramGallery";
 import FinalCTA from "@/components/home/FinalCTA";
 import Locations from "@/components/home/Locations";
 import CoffeeMenuPreview from "@/components/home/CoffeeMenuPreview";
+import { getHomeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Accueil — Le goût du fait maison",
   description:
     "Depuis 2018, La Madeleine célèbre la pâtisserie, le café et les saveurs qui rassemblent. Viennoiseries, pâtisseries et café de spécialité à Agadir.",
+  alternates: {
+    canonical: "https://lamadeleine.ma",
+  },
   openGraph: {
+    url: "https://lamadeleine.ma",
     title: "La Madeleine Agadir — Le goût du fait maison",
     description:
       "Depuis 2018, La Madeleine célèbre la pâtisserie, le café et les saveurs qui rassemblent.",
@@ -37,6 +42,12 @@ export default function Home() {
   return (
     <>
       <main className="relative z-10 bg-ivory lg:mb-[var(--footer-h,60vh)]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(getHomeJsonLd()),
+          }}
+        />
         <HomeHero />
         <HomeIntro />
         <HomeSpecialties />

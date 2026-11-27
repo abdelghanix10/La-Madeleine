@@ -74,7 +74,7 @@ function MenuHighlight({
       <div className="relative min-h-[260px] md:min-h-[360px]">
         <Image
           src={highlight.image}
-          alt={`${categoryLabel} background`}
+          alt={`${categoryLabel} — La Madeleine Agadir`}
           fill
           priority={priority}
           className="object-cover"

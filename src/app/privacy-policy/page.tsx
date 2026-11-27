@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: "Politique de confidentialité",
   description:
     "Comment La Madeleine Agadir collecte, utilise et protège vos données personnelles. Simple et transparent.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+  openGraph: {
+    url: "https://lamadeleine.ma/privacy-policy",
+    title: "Politique de confidentialité | La Madeleine Agadir",
+    description:
+      "Comment La Madeleine Agadir collecte, utilise et protège vos données personnelles.",
+  },
 };
 
 export default function PrivacyPolicyPage() {
