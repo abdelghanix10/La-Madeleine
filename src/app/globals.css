@@ -1,27 +1,9 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "SFProAR";
-  src: url("/fonts/SFProAR_semibold.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+10E60-10E7E, U+1EE00-1EEFF;
-}
-
-@font-face {
-  font-family: "SF Pro AR";
-  src: url("/fonts/SFProAR_semibold.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+10E60-10E7E, U+1EE00-1EEFF;
-}
-
 @theme inline {
   --color-primary: #c89a2b;
   --color-primary-light: #d9b25e;
-  --color-primary-dark: #a67c1a;
+  --color-primary-dark: #7d5b0e;
   --color-dark: #1c1613;
   --color-chocolate: #2b1d14;
   --color-espresso: #17100c;
@@ -40,7 +22,7 @@
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   --font-script: var(--font-great-vibes), "Great Vibes", cursive;
-  --font-arabic: "SFProAR", "SF Pro AR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-arabic: var(--font-sf-arabic), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --transition-stroke-1: #1c1613;
   --transition-stroke-2: #c89a2b;
 }
@@ -130,9 +112,9 @@ html[lang="ar"],
 html[dir="rtl"],
 [dir="rtl"],
 .lang-ar {
-  --font-sans: "SFProAR", "SF Pro AR", var(--font-inter), "Inter", system-ui, -apple-system, sans-serif !important;
-  --font-serif: "SFProAR", "SF Pro AR", var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
-  --font-script: "SFProAR", "SF Pro AR", var(--font-great-vibes), "Great Vibes", cursive !important;
+  --font-sans: var(--font-sf-arabic), var(--font-inter), "Inter", system-ui, -apple-system, sans-serif !important;
+  --font-serif: var(--font-sf-arabic), var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  --font-script: var(--font-sf-arabic), var(--font-great-vibes), "Great Vibes", cursive !important;
   letter-spacing: normal;
 }
 
@@ -144,7 +126,7 @@ html[dir="rtl"] body,
 [dir="rtl"] body,
 .lang-ar,
 .lang-ar body {
-  font-family: "SFProAR", "SF Pro AR", var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-sf-arabic), var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
 html[lang="ar"] h1,
@@ -165,7 +147,7 @@ html[lang="ar"] h6,
 .lang-ar h4,
 .lang-ar h5,
 .lang-ar h6 {
-  font-family: "SFProAR", "SF Pro AR", var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  font-family: var(--font-sf-arabic), var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
   line-height: 1.25;
   letter-spacing: normal;
 }
@@ -173,19 +155,19 @@ html[lang="ar"] h6,
 html[lang="ar"] .font-serif,
 [dir="rtl"] .font-serif,
 .lang-ar .font-serif {
-  font-family: "SFProAR", "SF Pro AR", var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  font-family: var(--font-sf-arabic), var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
 }
 
 html[lang="ar"] .font-sans,
 [dir="rtl"] .font-sans,
 .lang-ar .font-sans {
-  font-family: "SFProAR", "SF Pro AR", var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-sf-arabic), var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
 html[lang="ar"] .font-script,
 [dir="rtl"] .font-script,
 .lang-ar .font-script {
-  font-family: "SFProAR", "SF Pro AR", var(--font-great-vibes), "Great Vibes", cursive !important;
+  font-family: var(--font-sf-arabic), var(--font-great-vibes), "Great Vibes", cursive !important;
 }
 
 /* Premium display sizes */
@@ -419,6 +401,7 @@ html[lang="ar"] .font-script,
 }
 .animate-marquee {
   animation: marquee 28s linear infinite;
+  will-change: transform;
 }
 
 /* Custom scrollbar */
@@ -573,7 +556,8 @@ html {
 
 /* Write-on mask sweep (pen moving across paper from left to right) */
 #write-mask rect {
-  width: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 .play #write-mask rect {
@@ -600,8 +584,8 @@ html {
 }
 
 @keyframes writeSweepMask {
-  from { width: 0; }
-  to { width: 760px; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @keyframes writeStroke {
@@ -629,7 +613,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   #write-mask rect {
-    width: 760px;
+    transform: scaleX(1);
   }
   .writing-script-title {
     fill: var(--color-primary, #EEB01F);

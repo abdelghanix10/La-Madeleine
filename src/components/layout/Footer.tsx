@@ -18,25 +18,28 @@ export default function Footer() {
     const el = footerRef.current;
     if (!el) return;
     const mq = window.matchMedia("(min-width: 1024px)");
+    let ro: ResizeObserver | null = null;
     const update = () => {
       if (mq.matches) {
         document.documentElement.style.setProperty(
           "--footer-h",
           `${el.offsetHeight}px`,
         );
+        if (!ro) {
+          ro = new ResizeObserver(update);
+          ro.observe(el);
+        }
       } else {
         document.documentElement.style.removeProperty("--footer-h");
+        ro?.disconnect();
+        ro = null;
       }
     };
     update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
     mq.addEventListener("change", update);
-    window.addEventListener("resize", update);
     return () => {
-      ro.disconnect();
+      ro?.disconnect();
       mq.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
     };
   }, []);
 
@@ -122,7 +125,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <nav aria-label="Footer navigation">
-            <h4 className="eyebrow mb-6 text-primary">{t("footerExplore")}</h4>
+            <h2 className="eyebrow mb-6 text-primary">{t("footerExplore")}</h2>
             <ul className="space-y-3">
               {[
                 { label: t("footerNavHome"), href: "/" },
@@ -148,7 +151,7 @@ export default function Footer() {
 
           {/* Cafés */}
           <div>
-            <h4 className="eyebrow mb-6 text-primary">{t("footerOurCafes")}</h4>
+            <h2 className="eyebrow mb-6 text-primary">{t("footerOurCafes")}</h2>
             <ul className="space-y-3 text-sm text-cream/65">
               <li className="font-serif text-xl text-cream">
                 {t("footerLocationLabel")}
@@ -168,9 +171,9 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <h4 className="eyebrow mt-8 mb-4 text-primary">
+            <h2 className="eyebrow mt-8 mb-4 text-primary">
               {t("footerHours")}
-            </h4>
+            </h2>
             {siteConfig.hours.map((h, i) => (
               <div
                 key={i}
@@ -186,7 +189,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="eyebrow mb-6 text-primary">{t("footerContact")}</h4>
+            <h2 className="eyebrow mb-6 text-primary">{t("footerContact")}</h2>
             <ul className="space-y-4 text-sm">
               <li>
                 <a
@@ -217,10 +220,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream/10 pt-6 lg:flex-row">
-          <p className="text-xs text-cream/40">
+          <p className="text-xs text-cream/65">
             © {new Date().getFullYear()} {siteConfig.name}. {t("footerRights")}
           </p>
-          <div className="flex items-center gap-5 text-xs text-cream/40">
+          <div className="flex items-center gap-5 text-xs text-cream/65">
             <Link
               href="/cookie-policy"
               className="transition-colors hover:text-primary"

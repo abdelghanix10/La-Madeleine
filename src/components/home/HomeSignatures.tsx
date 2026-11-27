@@ -63,12 +63,11 @@ export default function HomeSignatures() {
         className="absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-[720px] rounded-full bg-primary/10 blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
-      <p
-        className="pointer-events-none select-none absolute top-8 left-1/2 -translate-x-1/2 font-serif italic text-[18vw] leading-none text-cream/[0.04] whitespace-nowrap"
+      <div
+        data-watermark={t("homeSignaturesDecorativeWord")}
+        className="pointer-events-none select-none absolute top-8 left-1/2 -translate-x-1/2 font-serif italic text-[18vw] leading-none text-cream/[0.04] whitespace-nowrap before:content-[attr(data-watermark)]"
         aria-hidden="true"
-      >
-        {t("homeSignaturesDecorativeWord")}
-      </p>
+      />
 
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 md:mb-16">
@@ -139,7 +138,7 @@ export default function HomeSignatures() {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-chocolate/95 via-chocolate/25 to-transparent" />
 
-                <span className="absolute top-5 left-5 font-serif text-4xl text-cream/40 italic">
+                <span className="absolute top-5 left-5 font-serif text-4xl text-cream/60 italic">
                   0{i + 1}
                 </span>
                 <span className="eyebrow absolute top-7 right-5 text-[9px] text-primary-light">
@@ -179,7 +178,7 @@ export default function HomeSignatures() {
 
         {/* Progress bar */}
         <div className="mt-8 flex items-center gap-4" aria-hidden="true">
-          <span className="font-sans text-[10px] tracking-[0.3em] text-cream/40 uppercase">
+          <span className="font-sans text-[10px] tracking-[0.3em] text-cream/60 uppercase">
             {String(
               Math.min(
                 items.length,
@@ -193,12 +192,12 @@ export default function HomeSignatures() {
               style={{ width: `${Math.max(12, progress * 100)}%` }}
             />
           </div>
-          <span className="font-sans text-[10px] tracking-[0.3em] text-cream/40 uppercase">
+          <span className="font-sans text-[10px] tracking-[0.3em] text-cream/60 uppercase">
             {String(items.length).padStart(2, "0")}
           </span>
         </div>
 
-        <p className="lg:hidden mt-4 text-center text-[11px] tracking-[0.25em] uppercase text-cream/40 font-sans">
+        <p className="lg:hidden mt-4 text-center text-[11px] tracking-[0.25em] uppercase text-cream/60 font-sans">
           {t("homeSignaturesScrollHint")}
         </p>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Star, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/providers/LanguageProvider";
@@ -33,15 +32,11 @@ function GoogleReviewBadge() {
   const { data, t } = useLanguage();
 
   return (
-    <motion.a
+    <a
       href={data.siteConfig.mapLink}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 16, rotate: -6 }}
-      animate={{ opacity: 1, y: 0, rotate: -4 }}
-      transition={{ delay: 0.55, duration: 0.6 }}
-      className="group block w-[228px] rounded-2xl border border-dark/5 bg-[#fffdf9] px-4 py-3 shadow-[0_18px_45px_-15px_rgba(28,22,19,0.35)]"
-      aria-label={t("homeHeroGoogleReviewAria")}
+      className="group block w-[228px] -rotate-4 rounded-2xl border border-dark/5 bg-[#fffdf9] px-4 py-3 shadow-[0_18px_45px_-15px_rgba(28,22,19,0.35)] transition-transform duration-300 hover:rotate-0"
     >
       <span className="flex items-center gap-2">
         <GoogleG />
@@ -58,10 +53,11 @@ function GoogleReviewBadge() {
           className="ml-auto text-dark/35 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-dark"
         />
       </span>
-      <span className="mt-1.5 block text-[12px] font-medium leading-snug text-dark/55">
+      <span className="mt-1.5 block text-[12px] font-medium leading-snug text-dark/70">
         {t("homeHeroGoogleReviewText")}
       </span>
-    </motion.a>
+      <span className="sr-only"> — Google</span>
+    </a>
   );
 }
 
@@ -90,12 +86,7 @@ export default function HomeHero() {
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-16 pt-10 md:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-6 lg:pb-24 lg:pt-14">
         {/* Copy */}
         <div className="relative z-10 pt-4 flex flex-col items-center text-center lg:items-start lg:text-start rtl:items-start rtl:text-right">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-          >
+          <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <span className="inline-flex items-center gap-2 rounded-full border border-dark/10 bg-white/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.25em] text-dark/70 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               {t("homeHeroLocation")}
@@ -113,71 +104,37 @@ export default function HomeHero() {
                 ))}
               </span>
             </span>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="font-script mt-6 w-full text-center text-3xl text-primary-dark md:text-4xl lg:text-start rtl:text-right"
-          >
+          <p className="font-script mt-6 w-full text-center text-3xl text-primary-dark md:text-4xl lg:text-start rtl:text-right">
             {t("homeHeroCategory")}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              delay: 0.18,
-              duration: 0.7,
-              ease: [0.25, 0.1, 0.25, 1],
-            }}
-            className="display-hero mt-2 w-full font-serif font-medium text-dark text-center lg:text-start rtl:text-right"
-          >
+          <h1 className="display-hero mt-2 w-full font-serif font-medium text-dark text-center lg:text-start rtl:text-right">
             {t("homeHeroTitleLineOne")}
             <br />
             <span className="italic text-chocolate">
               {t("homeHeroTitleLineTwo")}
             </span>
             <span className="text-primary">.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="mt-6 max-w-md text-center text-[17px] leading-relaxed text-muted md:text-[19px] lg:text-start rtl:text-right"
-          >
+          <p className="mt-6 max-w-md text-center text-[17px] leading-relaxed text-muted md:text-[19px] lg:text-start rtl:text-right">
             {t("homeHeroDescription")}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-9 flex w-full flex-wrap items-center justify-center gap-4 lg:justify-start"
-          >
+          <div className="mt-9 flex w-full flex-wrap items-center justify-center gap-4 lg:justify-start">
             <Link href="/menu" className="btn-primary">
               {t("homeHeroMenuCta")}
               <ArrowRight size={16} className="rtl:rotate-180" />
             </Link>
-            <a
-              href={data.siteConfig.mapLink}
-              className="btn-ghost"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href="/contact" className="btn-ghost">
               <MapPin size={15} />
               {t("homeHeroFindCafeCta")}
-            </a>
-          </motion.div>
+            </Link>
+          </div>
 
-          <motion.dl
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.55, duration: 0.6 }}
-            className="mt-12 grid w-full max-w-md grid-cols-3 gap-6 border-t border-dark/10 pt-6 text-center lg:text-start rtl:text-right"
-          >
+          <dl className="mt-12 grid w-full max-w-md grid-cols-3 gap-6 border-t border-dark/10 pt-6 text-center lg:text-start rtl:text-right">
             {[
               [
                 new Date().getFullYear() - data.siteConfig.science,
@@ -195,7 +152,7 @@ export default function HomeHero() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
         {/* Imagery — arched editorial */}
@@ -204,37 +161,29 @@ export default function HomeHero() {
           dir="ltr"
         >
           <div className="relative mx-auto w-full max-w-[500px]">
-            <motion.div
-              initial={{ opacity: 0, y: 32, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.85, ease: [0.25, 0.1, 0.25, 1] }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-b-[28px] rounded-t-[999px] shadow-[0_40px_80px_-30px_rgba(28,22,19,0.45)] ring-1 ring-dark/10 sm:aspect-[5/5.4] lg:aspect-[4/5.1]"
-            >
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-b-[28px] rounded-t-[999px] shadow-[0_40px_80px_-30px_rgba(28,22,19,0.45)] ring-1 ring-dark/10 sm:aspect-[5/5.4] lg:aspect-[4/5.1]">
               <Image
                 src="/images/background/bg-pastries.webp"
                 alt={t("homeHeroPastryImageAlt")}
                 fill
                 priority
+                fetchPriority="high"
+                quality={70}
                 className="object-cover"
                 sizes="(max-width: 1024px) 90vw, 500px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark/20 via-transparent to-transparent" />
-            </motion.div>
+            </div>
 
             {/* Fait maison card — top left, overlapping the arch curve */}
-            <motion.div
-              initial={{ opacity: 0, y: -16, x: -12 }}
-              animate={{ opacity: 1, y: 0, x: 0 }}
-              transition={{ delay: 0.45, duration: 0.6 }}
-              className="absolute left-0 top-[15%] z-20 rounded-2xl border border-dark/5 bg-[#fffdf9]/95 px-5 py-3.5 shadow-[0_20px_50px_-15px_rgba(28,22,19,0.35)] backdrop-blur lg:-left-12 lg:px-6 lg:py-4"
-            >
+            <div className="absolute left-0 top-[15%] z-20 rounded-2xl border border-dark/5 bg-[#fffdf9]/95 px-5 py-3.5 shadow-[0_20px_50px_-15px_rgba(28,22,19,0.35)] backdrop-blur lg:-left-12 lg:px-6 lg:py-4">
               <p className="font-script text-[26px] leading-none text-[#b08a3c] lg:text-[28px]">
                 {t("homeHeroHomemadeLabel")}
               </p>
               <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-dark/65 lg:mt-2">
                 {t("homeHeroHomemadeSince")}
               </p>
-            </motion.div>
+            </div>
 
             {/* Google review — floating over the photo's lower-left, tilted */}
             <div className="absolute bottom-0 sm:-bottom-5 -left-3 sm:-left-16 z-20 lg:-bottom-4 lg:-left-16">
@@ -242,24 +191,20 @@ export default function HomeHero() {
             </div>
 
             {/* Evening promo photo — bottom-right of arch, tilted polaroid */}
-            <motion.div
-              initial={{ opacity: 0, y: 20, rotate: 9 }}
-              animate={{ opacity: 1, y: 0, rotate: 4 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-              className="absolute -bottom-5 -right-5 z-20 w-32  sm:w-44 lg:-bottom-8 lg:-right-6 lg:w-52"
-            >
+            <div className="absolute -bottom-5 -right-5 z-20 w-32 rotate-4 sm:w-44 lg:-bottom-8 lg:-right-6 lg:w-52">
               <div className="overflow-hidden rounded-xl border-[5px] border-white bg-white shadow-[0_20px_50px_-15px_rgba(28,22,19,0.4)]">
                 <div className="relative aspect-[4/3]">
                   <Image
                     src="/images/shop/croissant.webp"
                     alt={t("homeHeroCroissantImageAlt")}
                     fill
+                    quality={70}
                     className="object-cover"
-                    sizes="220px"
+                    sizes="(max-width: 640px) 128px, (max-width: 1024px) 176px, 208px"
                   />
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Vertical side label */}
             <span

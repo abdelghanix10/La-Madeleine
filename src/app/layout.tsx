@@ -2,20 +2,25 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Great_Vibes } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
+import dynamic from "next/dynamic";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
-import CookieConsent from "@/components/layout/CookieConsent";
 import Footer from "@/components/layout/Footer";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { NavbarVisibilityProvider } from "@/providers/NavbarVisibilityProvider";
 import TransitionProvider from "@/providers/TransitionProvider";
 import { GEO, getGlobalJsonLd } from "@/lib/seo";
 
+const CookieConsent = dynamic(
+  () => import("@/components/layout/CookieConsent"),
+);
+
 const sfProAR = localFont({
   src: "../../public/fonts/SFProAR_semibold.ttf",
   variable: "--font-sf-arabic",
   display: "swap",
+  preload: false,
   declarations: [
     {
       prop: "unicode-range",
@@ -158,6 +163,12 @@ export default function RootLayout({
           <NavbarVisibilityProvider>
             <SmoothScroll>
               <TransitionProvider>
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-dark focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-cream"
+                >
+                  Aller au contenu
+                </a>
                 <Navbar />
                 {children}
                 <Footer />

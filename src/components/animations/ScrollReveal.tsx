@@ -1,7 +1,12 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
-import { motion, useInView, type Variants } from "framer-motion";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 type RevealVariant =
   | "fadeUp"
@@ -21,55 +26,45 @@ interface ScrollRevealProps {
   once?: boolean;
 }
 
-const variants: Record<RevealVariant, Variants> = {
-  fadeUp: {
-    hidden: { opacity: 0, y: 60 },
-    visible: { opacity: 1, y: 0 },
-  },
-  fadeIn: {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1 },
-  },
-  fadeLeft: {
-    hidden: { opacity: 0, x: -60 },
-    visible: { opacity: 1, x: 0 },
-  },
-  fadeRight: {
-    hidden: { opacity: 0, x: 60 },
-    visible: { opacity: 1, x: 0 },
-  },
-  scaleUp: {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: { opacity: 1, scale: 1 },
-  },
-  blurUp: {
-    hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)" },
-  },
-  textReveal: {
-    hidden: { opacity: 0, y: 100, rotateX: -80 },
-    visible: { opacity: 1, y: 0, rotateX: 0 },
-  },
+const HIDDEN_TRANSFORM: Record<RevealVariant, string> = {
+  fadeUp: "translate3d(0, 36px, 0)",
+  fadeIn: "none",
+  fadeLeft: "translate3d(-36px, 0, 0)",
+  fadeRight: "translate3d(36px, 0, 0)",
+  scaleUp: "scale(0.95)",
+  blurUp: "translate3d(0, 28px, 0)",
+  textReveal: "translate3d(0, 48px, 0)",
 };
 
-const MOBILE_MEDIA_QUERY = "(max-width: 1023px)";
+function useInViewOnce(
+  ref: React.RefObject<HTMLDivElement | null>,
+  once = true,
+) {
+  const [inView, setInView] = useState(false);
 
-function subscribeToMobileQuery(onChange: () => void) {
-  if (typeof window === "undefined") return () => {};
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          if (once) io.disconnect();
+        } else if (!once) {
+          setInView(false);
+        }
+      },
+      { rootMargin: "-60px 0px", threshold: 0.02 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, once]);
 
-  const media = window.matchMedia(MOBILE_MEDIA_QUERY);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-
-function getMobileQuerySnapshot() {
-  return typeof window !== "undefined"
-    ? window.matchMedia(MOBILE_MEDIA_QUERY).matches
-    : false;
-}
-
-function getMobileQueryServerSnapshot() {
-  return false;
+  return inView;
 }
 
 export default function ScrollReveal({
@@ -80,37 +75,34 @@ export default function ScrollReveal({
   className = "",
   once = true,
 }: ScrollRevealProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: "-80px" });
-  const isMobile = useSyncExternalStore(
-    subscribeToMobileQuery,
-    getMobileQuerySnapshot,
-    getMobileQueryServerSnapshot,
-  );
-
-  // On responsive screens (<1024px), map horizontal slide variants (fadeLeft / fadeRight) to fadeUp (bottom to top)
-  const activeVariantKey =
-    isMobile && (variant === "fadeLeft" || variant === "fadeRight")
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInViewOnce(ref, once);
+  const effectiveVariant =
+    typeof window !== "undefined" &&
+    window.innerWidth < 1024 &&
+    (variant === "fadeLeft" || variant === "fadeRight")
       ? "fadeUp"
       : variant;
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={className}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={variants[activeVariantKey]}
-      transition={{
-        duration,
-        delay,
-        ease: [0.25, 0.1, 0.25, 1],
+      style={{
+        opacity: isInView ? 1 : 0,
+        transform: isInView ? "none" : HIDDEN_TRANSFORM[effectiveVariant],
+        transition: `opacity ${duration}s cubic-bezier(0.25,0.1,0.25,1) ${delay}s, transform ${duration}s cubic-bezier(0.25,0.1,0.25,1) ${delay}s`,
       }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
+
+const StaggerCtx = createContext<{ inView: boolean; staggerDelay: number }>({
+  inView: false,
+  staggerDelay: 0.1,
+});
 
 interface StaggerChildrenProps {
   children: React.ReactNode;
@@ -123,26 +115,15 @@ export function StaggerChildren({
   className = "",
   staggerDelay = 0.1,
 }: StaggerChildrenProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInViewOnce(ref, true);
 
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
+    <StaggerCtx.Provider value={{ inView, staggerDelay }}>
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    </StaggerCtx.Provider>
   );
 }
 
@@ -153,19 +134,28 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
+  const { inView, staggerDelay } = useContext(StaggerCtx);
+  const ref = useRef<HTMLDivElement>(null);
+  const [delay, setDelay] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el?.parentElement) return;
+    const idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+    if (idx > 0) setDelay(Math.min(idx, 6) * staggerDelay);
+  }, [staggerDelay]);
+
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      variants={{
-        hidden: { opacity: 0, y: 40 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] },
-        },
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "none" : "translate3d(0, 28px, 0)",
+        transition: `opacity 0.6s cubic-bezier(0.25,0.1,0.25,1) ${delay}s, transform 0.6s cubic-bezier(0.25,0.1,0.25,1) ${delay}s`,
       }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

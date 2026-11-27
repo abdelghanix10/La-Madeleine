@@ -20,12 +20,11 @@ export default function FinalCTA() {
         className="absolute -left-32 top-1/2 -translate-y-1/2 h-[480px] w-[480px] rounded-full bg-primary/10 blur-[130px] pointer-events-none"
         aria-hidden="true"
       />
-      <p
-        className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 font-serif italic text-[16vw] leading-none text-cream/[0.04] whitespace-nowrap"
+      <div
+        data-watermark={t("finalCtaDecorativeWord")}
+        className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 font-serif italic text-[16vw] leading-none text-cream/[0.04] whitespace-nowrap before:content-[attr(data-watermark)]"
         aria-hidden="true"
-      >
-        {t("finalCtaDecorativeWord")}
-      </p>
+      />
 
       <div className="relative max-w-350 mx-auto px-5 md:px-8 py-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7">
@@ -113,6 +112,7 @@ export default function FinalCTA() {
                 src="/images/today-specials/today-2.webp"
                 alt={t("finalCtaImageAlt")}
                 fill
+                quality={70}
                 sizes="(max-width: 1024px) 90vw, 35vw"
                 className="object-cover"
                 loading="lazy"

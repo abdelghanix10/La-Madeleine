@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useCallback, ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { gsap } from "gsap";
 import LogoAnimated, { LogoAnimatedRef } from "./LogoAnimated";
 
 interface PageTransitionProps {
   children: ReactNode;
 }
+
+let gsapPromise: Promise<typeof import("gsap")> | null = null;
+const getGsap = () => (gsapPromise ??= import("gsap"));
 
 const BLOCKS_COUNT = 20;
 
@@ -21,15 +23,14 @@ export default function PageTransition({ children }: PageTransitionProps) {
   const logoOverlayRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<LogoAnimatedRef>(null);
   const blocksRef = useRef<HTMLDivElement[]>([]);
-  const isTransitioning = useRef(true);
+  const isTransitioning = useRef(false);
   const logoFinishedRef = useRef(false);
   const routeReadyRef = useRef(false);
   const targetPathRef = useRef<string | null>(null);
   const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const logoTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const isInitialMount = useRef(true);
 
-  const revealPage = useCallback(() => {
+  const revealPage = useCallback(async () => {
     // Scroll to top behind the blocks before revealing new page
     if (typeof window !== "undefined") {
       window.scrollTo(0, 0);
@@ -46,6 +47,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
       lenis?.scrollTo(0, { immediate: true });
     }
 
+    const { gsap } = await getGsap();
     gsap.set(blocksRef.current, { scaleX: 1, transformOrigin: "right" });
 
     gsap.to(blocksRef.current, {
@@ -71,12 +73,13 @@ export default function PageTransition({ children }: PageTransitionProps) {
   }, []);
 
   // Called when BOTH conditions are satisfied: logo animation is done AND new route is mounted
-  const finishTransition = useCallback(() => {
+  const finishTransition = useCallback(async () => {
     if (!logoOverlayRef.current) {
       revealPage();
       return;
     }
 
+    const { gsap } = await getGsap();
     gsap.to(logoOverlayRef.current, {
       opacity: 0,
       duration: 0.16,
@@ -88,7 +91,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
   }, [revealPage]);
 
   const startTransition = useCallback(
-    (url: string, targetPath: string) => {
+    async (url: string, targetPath: string) => {
       if (isTransitioning.current) return;
       isTransitioning.current = true;
       logoFinishedRef.current = false;
@@ -109,6 +112,15 @@ export default function PageTransition({ children }: PageTransitionProps) {
       try {
         router.prefetch(url);
       } catch {}
+
+      let gsap: typeof import("gsap").gsap;
+      try {
+        ({ gsap } = await getGsap());
+      } catch {
+        isTransitioning.current = false;
+        router.push(url);
+        return;
+      }
 
       // 2. Animate curtain blocks closed (staggered from left to right)
       gsap.to(blocksRef.current, {
@@ -154,41 +166,8 @@ export default function PageTransition({ children }: PageTransitionProps) {
     [router, finishTransition]
   );
 
-  // Play intro transition on initial website open / refresh
-  const playIntro = useCallback(() => {
-    isTransitioning.current = true;
-    if (overlayRef.current) overlayRef.current.style.pointerEvents = "auto";
-    if (logoOverlayRef.current) {
-      logoOverlayRef.current.style.pointerEvents = "auto";
-      logoOverlayRef.current.style.opacity = "1";
-    }
-
-    // Curtains start covering the screen
-    gsap.set(blocksRef.current, { scaleX: 1, transformOrigin: "right" });
-
-    // Play handwriting text animation
-    logoRef.current?.play();
-
-    // After handwriting completes, fade out overlay and peel open curtain
-    setTimeout(() => {
-      if (!logoOverlayRef.current) {
-        revealPage();
-        return;
-      }
-      gsap.to(logoOverlayRef.current, {
-        opacity: 0,
-        duration: 0.16,
-        ease: "power2.out",
-        onComplete: () => {
-          revealPage();
-        },
-      });
-    }, LOGO_ANIM_DURATION);
-  }, [revealPage]);
-
   // When pathname changes (Next.js background render completes):
   useEffect(() => {
-    if (isInitialMount.current) return;
     if (!isTransitioning.current) return;
 
     // Mark route as ready in background
@@ -199,12 +178,6 @@ export default function PageTransition({ children }: PageTransitionProps) {
       finishTransition();
     }
   }, [pathname, finishTransition]);
-
-  // Trigger intro on initial website open
-  useEffect(() => {
-    playIntro();
-    isInitialMount.current = false;
-  }, [playIntro]);
 
   // Global anchor click listener in capture phase
   useEffect(() => {
@@ -280,7 +253,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
       <div
         ref={overlayRef}
         className="transition-overlay"
-        style={{ pointerEvents: "auto" }}
+        style={{ pointerEvents: "none" }}
       >
         {Array.from({ length: BLOCKS_COUNT }).map((_, i) => (
           <div
@@ -289,14 +262,14 @@ export default function PageTransition({ children }: PageTransitionProps) {
               if (el) blocksRef.current[i] = el;
             }}
             className="transition-block"
-            style={{ transform: "scaleX(1)", transformOrigin: "right" }}
+            style={{ transform: "scaleX(0)", transformOrigin: "left" }}
           />
         ))}
       </div>
       <div
         ref={logoOverlayRef}
         className="logo-overlay"
-        style={{ opacity: 1, pointerEvents: "auto" }}
+        style={{ opacity: 0, pointerEvents: "none" }}
       >
         <div className="logo-container">
           <LogoAnimated ref={logoRef} />

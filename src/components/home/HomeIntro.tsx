@@ -80,9 +80,10 @@ export default function HomeIntro() {
                 src="/images/background/bg-bread.webp"
                 alt={t("homeIntroImageAlt")}
                 fill
+                loading="lazy"
+                quality={70}
                 className="object-cover"
-                sizes="(max-width: 1024px) 90vw, 620px"
-                priority
+                sizes="(max-width: 640px) 380px, (max-width: 1024px) 520px, 620px"
               />
             </div>
 
@@ -92,8 +93,10 @@ export default function HomeIntro() {
                 src="/images/shop/cappuccino.webp"
                 alt={t("homeIntroCoffeeAlt")}
                 fill
+                loading="lazy"
+                quality={70}
                 className="object-cover"
-                sizes="160px"
+                sizes="(max-width: 768px) 124px, 148px"
               />
             </div>
           </div>

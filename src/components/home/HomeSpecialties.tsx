@@ -146,7 +146,8 @@ export default function HomeSpecialties() {
                   src={card.image}
                   alt={t(card.altKey)}
                   fill
-                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  sizes="(max-width: 640px) 384px, (max-width: 1024px) 48vw, 40vw"
+                  quality={70}
                   className="object-cover"
                   loading="lazy"
                 />
@@ -183,7 +184,8 @@ export default function HomeSpecialties() {
                   src="/images/today-specials/today-5.webp"
                   alt={t("homeSpecialtiesCard1Alt")}
                   fill
-                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  sizes="(max-width: 768px) 92vw, 42vw"
+                  quality={70}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />

@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import BackToTop from "@/components/layout/BackToTop";
+import dynamic from "next/dynamic";
 import HomeHero from "@/components/home/HomeHero";
 import HomeIntro from "@/components/home/HomeIntro";
-import HomeStats from "@/components/home/HomeStats";
-import HomeSignatures from "@/components/home/HomeSignatures";
-import HomeSpecialties from "@/components/home/HomeSpecialties";
-import BakeryStory from "@/components/home/BakeryStory";
-import HomeStoryPreview from "@/components/home/HomeStory";
-import HomeTestimonials from "@/components/home/Testimonials";
-import ShowcaseBanner from "@/components/home/ShowcaseBanner";
-import InstagramGallery from "@/components/home/InstagramGallery";
-import FinalCTA from "@/components/home/FinalCTA";
-import Locations from "@/components/home/Locations";
-import CoffeeMenuPreview from "@/components/home/CoffeeMenuPreview";
+
+const BackToTop = dynamic(() => import("@/components/layout/BackToTop"));
+const HomeSpecialties = dynamic(() => import("@/components/home/HomeSpecialties"));
+const CoffeeMenuPreview = dynamic(() => import("@/components/home/CoffeeMenuPreview"));
+const HomeSignatures = dynamic(() => import("@/components/home/HomeSignatures"));
+const HomeStats = dynamic(() => import("@/components/home/HomeStats"));
+const HomeStoryPreview = dynamic(() => import("@/components/home/HomeStory"));
+const BakeryStory = dynamic(() => import("@/components/home/BakeryStory"));
+const ShowcaseBanner = dynamic(() => import("@/components/home/ShowcaseBanner"));
+const Locations = dynamic(() => import("@/components/home/Locations"));
+const HomeTestimonials = dynamic(() => import("@/components/home/Testimonials"));
+const InstagramGallery = dynamic(() => import("@/components/home/InstagramGallery"));
+const FinalCTA = dynamic(() => import("@/components/home/FinalCTA"));
 import { getHomeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -41,7 +43,10 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <main className="relative z-10 bg-ivory lg:mb-[var(--footer-h,60vh)]">
+      <main
+        id="main-content"
+        className="relative z-10 bg-ivory lg:mb-[var(--footer-h,60vh)]"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

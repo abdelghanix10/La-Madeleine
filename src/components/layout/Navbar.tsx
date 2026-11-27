@@ -74,11 +74,9 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const lastYRef = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
-  const navHeightRef = useRef(0);
   const {
     setHidden: publishHidden,
     setAtTop: publishAtTop,
-    setNavHeight: publishNavHeight,
   } = useNavbarVisibility();
   const [atTop, setAtTop] = useState(true);
 
@@ -134,34 +132,6 @@ export default function Navbar() {
       if (resizeTimerRef.current) clearTimeout(resizeTimerRef.current);
     };
   }, []);
-
-  // Dynamically track the header height so the negative margin used to
-  // collapse its flow space is always exact (responsive-safe).
-  // Coalesced via requestAnimationFrame so rapid layout passes during resize
-  // run at most once per frame.
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    let rafId: number | null = null;
-    const update = () => {
-      if (rafId !== null) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        if (!headerRef.current) return;
-        const h = headerRef.current.offsetHeight;
-        if (h === navHeightRef.current) return;
-        navHeightRef.current = h;
-        publishNavHeight(h);
-      });
-    };
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => {
-      ro.disconnect();
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, [publishNavHeight]);
 
   // One native scroll listener (Lenis drives the native scroll position, so
   // this fires for smooth-scroll too). The old code listened to BOTH the
@@ -287,12 +257,11 @@ export default function Navbar() {
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-3"
-            aria-label={`${t("footerBrandName")} — ${t("footerNavHome")}`}
           >
             <span className="relative block h-10 w-10 overflow-hidden lg:h-11 lg:w-11">
               <Image
                 src="/images/logo.webp"
-                alt="La Madeleine Agadir"
+                alt=""
                 fill
                 className="object-contain transition-transform duration-500"
                 sizes="48px"
@@ -306,6 +275,7 @@ export default function Navbar() {
                 {t("navbarBrandTagline")}
               </span>
             </span>
+            <span className="sr-only"> — {t("footerNavHome")}</span>
           </Link>
 
           {/* CENTER: desktop nav */}
